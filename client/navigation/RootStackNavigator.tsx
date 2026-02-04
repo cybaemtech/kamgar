@@ -10,6 +10,9 @@ import WorkerTabNavigator from "@/navigation/WorkerTabNavigator";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 import { useApp } from "@/context/AppContext";
 
+import ServiceListingScreen from "@/screens/ServiceListingScreen";
+import BookingConfirmationScreen from "@/screens/BookingConfirmationScreen";
+
 export type RootStackParamList = {
   Login: undefined;
   RoleSelection: { mobile: string };
@@ -17,6 +20,8 @@ export type RootStackParamList = {
   WorkerMain: undefined;
   WorkerDetail: { workerId: string };
   Chat: { workerId: string };
+  ServiceListing: { category: string; categoryName: string };
+  BookingConfirmation: { serviceId: string; date: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -75,6 +80,20 @@ export default function RootStackNavigator() {
               headerTitle: getWorkerName(route.params.workerId),
               presentation: "card",
             })}
+          />
+          <Stack.Screen
+            name="ServiceListing"
+            component={ServiceListingScreen}
+            options={({ route }) => ({
+              headerTitle: route.params.categoryName,
+            })}
+          />
+          <Stack.Screen
+            name="BookingConfirmation"
+            component={BookingConfirmationScreen}
+            options={{
+              headerShown: false,
+            }}
           />
         </>
       )}
