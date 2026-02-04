@@ -29,7 +29,9 @@ export default function UserTabNavigator() {
     <Tab.Navigator
       initialRouteName="HomeTab"
       screenOptions={{
-        ...screenOptions,
+        headerTitleAlign: "center",
+        headerTransparent: true,
+        headerTintColor: AppColors.textPrimary,
         tabBarActiveTintColor: AppColors.primary,
         tabBarInactiveTintColor: theme.tabIconDefault,
         tabBarStyle: {

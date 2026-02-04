@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   subtitle: {
-    ...Typography.body1,
+    ...Typography.body,
     textAlign: "center",
     color: AppColors.textSecondary,
     lineHeight: 24,

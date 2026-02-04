@@ -37,7 +37,7 @@ interface RoleCardProps {
   onPress: () => void;
 }
 
-function RoleCard({ icon, title, description, color, onPress }: RoleCardProps) {
+const RoleCard = ({ icon, title, description, color, onPress }: RoleCardProps) => {
   const scale = useSharedValue(1);
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -66,7 +66,7 @@ function RoleCard({ icon, title, description, color, onPress }: RoleCardProps) {
       <ThemedText style={styles.cardDescription}>{description}</ThemedText>
     </AnimatedPressable>
   );
-}
+};
 
 export default function RoleSelectionScreen({
   navigation,

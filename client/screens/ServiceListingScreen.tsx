@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
-import Card from "@/components/Card";
+import { Card } from "@/components/Card";
 import { AppColors, Spacing, Typography } from "@/constants/theme";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
 import { Service } from "@shared/schema";
@@ -38,7 +38,7 @@ export default function ServiceListingScreen() {
         </View>
         <View style={styles.addButton}>
           <Feather name="plus" size={20} color={AppColors.primary} />
-        </ThemedText>
+        </View>
       </Pressable>
     </Card>
   );
@@ -90,12 +90,12 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xs,
   },
   serviceDescription: {
-    ...Typography.body2,
+    ...Typography.body,
     color: AppColors.textSecondary,
     marginBottom: Spacing.sm,
   },
   servicePrice: {
-    ...Typography.body1,
+    ...Typography.body,
     fontWeight: "700",
     color: AppColors.primary,
   },
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   emptyText: {
-    ...Typography.body1,
+    ...Typography.body,
     color: AppColors.textSecondary,
   },
 });
